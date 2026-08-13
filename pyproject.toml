@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "decisionverse"
+version = "1.0.0"
+description = "Multi-agent decision intelligence system built on LangGraph and Groq"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "langgraph>=0.2.60",
+    "langchain-core>=0.3.25",
+    "langchain-groq>=0.2.3",
+    "streamlit>=1.40.0",
+    "pandas>=2.2.0",
+    "plotly>=5.24.0",
+    "python-dotenv>=1.0.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3.0"]
+
+[project.scripts]
+decisionverse = "decisionverse.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
